@@ -1,0 +1,10 @@
+{
+  "name": "fertilizer-lab-robot-control",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node tests/static.test.mjs"
+  }
+}

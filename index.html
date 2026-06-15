@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>肥料实验室机器人自动化调度系统</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-mark">F</span>
+          <div>
+            <strong>肥料实验室机器人</strong>
+            <small>自动化调度与监控系统</small>
+          </div>
+        </div>
+
+        <nav class="nav" aria-label="主导航">
+          <button class="nav-item active" data-section="overview" title="总览"><span>⌂</span>总览</button>
+          <button class="nav-item" data-section="schedule" title="生产排程"><span>▦</span>排程</button>
+          <button class="nav-item" data-section="equipment" title="设备物联"><span>◉</span>设备</button>
+          <button class="nav-item" data-section="trace" title="全息追踪"><span>◎</span>追踪</button>
+          <button class="nav-item" data-section="alerts" title="异常预警"><span>!</span>预警</button>
+        </nav>
+
+        <div class="sidebar-card">
+          <span class="label">当前班次</span>
+          <strong>白班 08:00-20:00</strong>
+          <p>样品从进样、消解、定容、过滤、称量到报告归档全流程自动记录。</p>
+        </div>
+      </aside>
+
+      <main>
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Laboratory Automation Control</p>
+            <h1>肥料实验室机器人自动化调度系统</h1>
+          </div>
+          <div class="top-actions">
+            <button id="pauseBtn" class="icon-btn" title="暂停/恢复运行">Ⅱ</button>
+            <button id="addBatchBtn" class="primary-btn">新增批次</button>
+          </div>
+        </header>
+
+        <section id="overview" class="view active-view">
+          <div class="metric-grid">
+            <article class="metric">
+              <span>今日样品</span>
+              <strong id="sampleCount">128</strong>
+              <small>较昨日 +18%</small>
+            </article>
+            <article class="metric">
+              <span>自动化率</span>
+              <strong id="automationRate">92.6%</strong>
+              <small>人工介入 7 次</small>
+            </article>
+            <article class="metric">
+              <span>设备稼动</span>
+              <strong id="uptimeRate">86.4%</strong>
+              <small>机械臂稳定运行</small>
+            </article>
+            <article class="metric warning">
+              <span>待处理异常</span>
+              <strong id="alertCount">3</strong>
+              <small>过滤模块需复核</small>
+            </article>
+          </div>
+
+          <div class="overview-layout">
+            <section class="panel visual-panel">
+              <div class="panel-title">
+                <h2>工站拓扑</h2>
+                <span class="status-pill online">在线</span>
+              </div>
+              <img src="assets/lab-robot.png" alt="肥料实验室机器人设备拓扑图" />
+            </section>
+
+            <section class="panel">
+              <div class="panel-title">
+                <h2>流程引擎</h2>
+                <span id="engineState" class="status-pill online">自动运行</span>
+              </div>
+              <div class="flow-line" id="flowLine"></div>
+            </section>
+          </div>
+        </section>
+
+        <section id="schedule" class="view">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Advanced Production Scheduling</p>
+              <h2>高级生产排程</h2>
+            </div>
+            <div class="segmented" role="group" aria-label="排程视图">
+              <button class="active">工序</button>
+              <button>设备</button>
+              <button>人员</button>
+            </div>
+          </div>
+          <div class="schedule-board" id="scheduleBoard"></div>
+        </section>
+
+        <section id="equipment" class="view">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">IoT Device Federation</p>
+              <h2>设备物联与实时监控</h2>
+            </div>
+          </div>
+          <div class="equipment-grid" id="equipmentGrid"></div>
+        </section>
+
+        <section id="trace" class="view">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Full Traceability</p>
+              <h2>样品全息追踪</h2>
+            </div>
+          </div>
+          <div class="trace-layout">
+            <div class="panel">
+              <h2>批次轨迹</h2>
+              <div id="traceList" class="trace-list"></div>
+            </div>
+            <div class="panel visual-panel">
+              <h2>核心能力地图</h2>
+              <img src="assets/core-functions.png" alt="自动化调度系统核心功能图" />
+            </div>
+          </div>
+        </section>
+
+        <section id="alerts" class="view">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Exception Forecasting</p>
+              <h2>异常预警中心</h2>
+            </div>
+            <button id="clearAlertsBtn" class="ghost-btn">一键确认</button>
+          </div>
+          <div class="alert-list" id="alertList"></div>
+        </section>
+      </main>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="app.js" type="module"></script>
+  </body>
+</html>
